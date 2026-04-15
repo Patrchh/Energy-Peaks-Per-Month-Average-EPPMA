@@ -35,7 +35,8 @@
     # added 8 a monthly keeper of last months data
   # 250328+ 1. included lowest_peak as an attribute in eppma 7 and 8 as value to potentially use as a roof for usage. 
   # 250429 - new eppma_4 .. to include hightest value date/time to get it into eppma_7 which was adjusted for this.
-
+  # 260415 - added 'state_class: measurement' to EPPMA 4, 7 and 8 to provide long term statistics - thanks smefa.
+  
 ## TODO
   # 250307a time shifts -see comments in the code but the data you see > eppma_3 is not applicable to the zone it is found, it is an hour or 1 day or even 1 month after.
   # 250307b sensor names - maybe i should have named the sensors better to address time shifts (?). eg.. it is not the hourly average now it is the hourly average of the last hour .. but if time shifts are fixed then they are maybe ok? eg in Apex I plot them and can add an offset there and it is solved.
@@ -105,6 +106,7 @@ template:
         # sensor.eppma_4_energy_hourly_value_adjusted_for_reductions_during_non_peak_hours_incl_time
         ## value saved here is the previous hours value
         unit_of_measurement: "kWh"
+        state_class: measurement
         unique_id: c8684e66-76e9-4617-9b7d-b56334cdb910
         state: '{{ calc_state }}'
         attributes:
@@ -123,6 +125,7 @@ template:
         # sensor.eppma_4_energy_hourly_value_adjusted_for_reductions_during_non_peak_hours
         ## value saved here is the previous hours value
         unit_of_measurement: "kWh"
+        state_class: measurement
         unique_id: f5e57a8d-ff03-4d65-bc90-8c4c044916b2
         state: >-
             {# ref https://www.ellevio.se/abonnemang/ny-prismodell-baserad-pa-effekt/
@@ -211,6 +214,7 @@ template:
         # sensor.eppma_7_peaks_per_month_average_per_day
         #entity_id: eppma_7_peaks_per_month_average_per_day
         unique_id: 57ce4d4e-f8d9-412f-9d87-82b08e0bc462
+        state_class: measurement
         state: '{{ result_average }}'
         attributes:
           data_timestamp: '{{ result_timestamp }}'
@@ -229,6 +233,7 @@ template:
         # sensor.eppma_8_peaks_per_month_average_last_months_values
         #entity_id: eppma_8_peaks_per_month_average_last_months_values
         unique_id: 4fdea9cc-d23f-48a6-beb9-f06aebd9cd3a
+        state_class: measurement
         state: >-
           {{ states.sensor.eppma_7_peaks_per_month_average_per_day.state }}
         attributes:
