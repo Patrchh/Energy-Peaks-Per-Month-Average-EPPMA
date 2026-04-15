@@ -61,19 +61,24 @@ I can certainly learn more when it comes to jinja/yaml so I guess there are some
 
 --- 
 
-### Apex code
+### Apex code (updated 260415 - with long term statistics in EPPMA 4, 7 & 8)
 ```
 type: custom:apexcharts-card
 update_interval: 2.5min
 header:
   show: true
-  title: EPPMA energy peak /mth ave - dashboard
+  title: EPPMA energy peak /mth ave - dashboard w/long term statistics
   show_states: true
   colorize_states: true
 experimental:
   brush: true
+  hidden_by_default: true
 brush:
   selection_span: 1d
+now:
+  show: true
+  label: Now
+  color: rgb(225,225,225)
 apex_config:
   chart:
     height: 300px
@@ -95,6 +100,7 @@ series:
     extend_to: false
     show:
       in_header: false
+      hidden_by_default: true
   - entity: sensor.eppma_2_energy_per_hour
     name: 2. energy hrly (utility meter max/hr)
     type: area
@@ -104,6 +110,7 @@ series:
     extend_to: false
     show:
       in_header: true
+      hidden_by_default: true
     float_precision: 2
     opacity: 0.4
   - entity: sensor.eppma_3_energy_per_hour_max
@@ -115,18 +122,23 @@ series:
     extend_to: false
     show:
       in_header: false
+      hidden_by_default: true
     float_precision: 2
   - entity: >-
-      sensor.eppma_4_energy_hourly_value_adjusted_for_reductions_during_non_peak_hours
+      sensor.eppma_4_energy_hourly_value_adjusted_for_reductions_during_non_peak_hours_incl_time
     name: 4. adjusted for non peak hours
     type: area
     curve: stepline
     yaxis_id: first
     stroke_width: 3
     extend_to: false
+    statistics:
+      type: max
+      period: hour
     show:
       in_brush: true
       in_header: true
+      hidden_by_default: false
     float_precision: 2
     opacity: 0.6
   - entity: sensor.eppma_5_energy_adjusted_daily_max_peak_value
@@ -137,6 +149,7 @@ series:
     extend_to: end
     show:
       in_brush: true
+      hidden_by_default: true
     float_precision: 2
   - entity: sensor.eppma_6_energy_peak_per_day
     name: 6. peak/d
@@ -147,6 +160,7 @@ series:
     show:
       in_brush: true
       in_header: false
+      hidden_by_default: false
     float_precision: 2
   - entity: sensor.eppma_7_peaks_per_month_average_per_day
     name: 7. peaks/mth ave this mth
@@ -155,9 +169,13 @@ series:
     stroke_width: 8
     stroke_dash: 10
     extend_to: end
+    statistics:
+      type: max
+      period: hour
     show:
       in_brush: false
       in_header: true
+      hidden_by_default: false
     float_precision: 2
   - entity: sensor.eppma_8_peaks_per_month_average_last_months_values
     name: 8. peaks/mth last mth
@@ -165,11 +183,30 @@ series:
     yaxis_id: first
     stroke_width: 3
     extend_to: false
+    statistics:
+      type: max
+      period: hour
     show:
       in_brush: true
       in_header: true
+      hidden_by_default: true
     float_precision: 2
-
+  - entity: sensor.eppma_2_energy_per_hour
+    name: 2. stats
+    color: 3498DB
+    type: area
+    curve: stepline
+    yaxis_id: first
+    stroke_width: 1
+    extend_to: false
+    show:
+      in_brush: true
+      hidden_by_default: true
+      in_header: false
+    float_precision: 2
+    opacity: 0.4
+    statistics:
+      type: state
 ```
 
 [![yellow-button|690x193, 20%](upload://lZnuL5e63jbNUbCDpjpz6Wqe4Du.png)](https://buymeacoffee.com/patrch)
